@@ -6,17 +6,17 @@ import multiprocessing as mp
 import time
 import queue
 import yaml
-from wanda_plot import plot, PlotTimeseries, PlotRoute
+from .wanda_plot import plot, PlotTimeseries, PlotRoute
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-from PyPDF2 import PdfFileMerger
+from pypdf import PdfWriter
 import collections
 import os
 
 
 # routine to merge all files in the input lis into the file in the output.
 def merge_pdf(input_files, output_file):
-    merger = PdfFileMerger()
+    merger = PdfWriter()
     for pdf in input_files:
         merger.append(pdf)
     merger.write(output_file)

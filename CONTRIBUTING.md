@@ -11,41 +11,47 @@ guidelines you need to follow.
 
 ## Installation
 
-You can install the WandaToolbox package as follows:
+Install the base package with:
 ```
-pip install wandatoolbox 
-```
-Note that not all dependencies are installed by default,  check requirements.txt
-
-## Development installation and testing
-
-For development you can use the 'editable' installation:
-```
-pip install -r requirements.txt
-pip install -e . 
-pytest
+uv add wandatoolbox
 ```
 
-## Building the package
-
-Building the backage is done as follows:
+Install the dashboard example dependencies with:
 ```
-pip install setuptools wheel
-python setup.py sdist bdist_wheel
+uv add "wandatoolbox[dashboard]"
+```
+
+## Development and testing
+
+Install the development tools and run the test suite with:
+```
+uv sync --group dev
+uv run pytest
+uv run ruff check .
+```
+
+Build the documentation with:
+```
+uv sync --group docs
+uv run sphinx-build -b html docs docs/_build/html
+```
+
+Build the package distributions with:
+```
+uv build
 ```
 
 ## Creating a release
 
-We use bump2version to update the version numbers. Bump2version will also create a tag and commit the 
-changes.  This can then be pushed using
+Update the project version with uv, update the changelog, and create a matching version tag:
 ```
-cd <root of project>
-pip install bump2version
-bump2version <major|minor|patch>
+uv version --bump patch
+git add pyproject.toml CHANGELOG.md
+git commit -m "Release v<new-version>"
+git tag v<new-version>
 git push origin <branch> --tags
 ```
-The Github Actions have been configured to run the tests and flake8 linting and publish to test.Pypi 
-on every push. If a commit is also tagged it will also publish to Pypi. 
+GitHub Actions runs tests, linting, and a documentation build on pushes. Tagged pushes build and publish distributions to TestPyPI and PyPI.
 
 ## Development roadmap (Todo)
 functionality for first official release:

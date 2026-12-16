@@ -17,12 +17,13 @@
 
 # -- Project information -----------------------------------------------------
 
+from importlib.metadata import version as _get_version
+
 project = 'WandaToolbox'
 copyright = '2020, Michiel Tukker, Sam van der Zwan'
 author = 'Michiel Tukker, Sam van der Zwan'
 
-# The full version, including alpha/beta/rc tags
-release = '0.1.0'
+release = _get_version('wandatoolbox')
 
 
 # -- General configuration ---------------------------------------------------
@@ -33,12 +34,14 @@ release = '0.1.0'
 extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.napoleon',
-    # 'recommonmark',
-    'm2r2',
+    'myst_parser',
     'sphinx_rtd_theme',
 ]
 
-source_suffix = ['.rst', '.md']
+source_suffix = {
+    '.rst': 'restructuredtext',
+    '.md': 'markdown',
+}
 
 napoleon_google_docstring = False
 napoleon_use_param = False
@@ -59,8 +62,3 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 # a list of builtin themes.
 #
 html_theme = 'sphinx_rtd_theme'
-
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']

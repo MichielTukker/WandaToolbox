@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wandatoolbox"
+version = "0.2.0"
+description = "Python tools for Wanda modelling, simulation, and analysis"
+authors = [{ name = "Michiel Tukker", email = "michiel.tukker@deltares.nl" }]
+license = "GPL-3.0-only"
+requires-python = ">=3.13"
+readme = "README.md"
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+keywords = ["Wanda", "water hammer", "engineering"]
+urls = { Homepage = "https://github.com/MichielTukker/WandaToolbox", Repository = "https://github.com/MichielTukker/WandaToolbox", Documentation = "https://wandatoolbox.readthedocs.io" }
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.1",
+    "pypdf>=5",
+    "pywanda>=4.8.0",
+    "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "dash>=2.17",
+    "plotly>=5.24",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-mock>=3.15",
+    "ruff>=0.15.1",
+]
+docs = [
+    "myst-parser>=4",
+    "sphinx>=8.2",
+    "sphinx-rtd-theme>=3",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 127
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
