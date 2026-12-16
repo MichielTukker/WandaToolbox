@@ -21,6 +21,8 @@ jobs:
           enable-cache: true
       - name: Install development dependencies
         run: uv sync --locked --group dev
+      - name: Format
+        run: uv run --locked ruff format --check .
       - name: Lint
         run: uv run --locked ruff check .
       - name: Test
