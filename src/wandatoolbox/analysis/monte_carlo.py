@@ -69,7 +69,7 @@ class MonteCarloInputProperty:
 
 
 class MonteCarloOutputProperty:
-    def __init__(self, comp_name, prop_name, keyword=False, extreme='MIN'):
+    def __init__(self, comp_name, prop_name, keyword=False, extreme="MIN"):
         self.wanda_prop = []
         self.prop_name = prop_name
         self.comp_name = comp_name
@@ -94,7 +94,7 @@ class MonteCarloOutputProperty:
         self.is_initialized = True
 
     def get_extreme(self, model):
-        if self.extreme == 'MIN':
+        if self.extreme == "MIN":
             return self.get_min(model)
         else:
             return self.get_max(model)
@@ -206,9 +206,10 @@ class WandaMonteCarlo:
         logger.debug("Starting workers...")
         # all_results = worker(self.n_runs, case_name, self.work_directory, self.inputs, self.outputs, 0)
         pool = mp.Pool(self.n_workers)
-        output = [pool.apply_async(worker, args=(self.n_runs, case_name, self.work_directory,
-                                                 self.inputs, self.outputs, worker_id))
-                  for worker_id in range(0, self.n_workers)]
+        output = [
+            pool.apply_async(worker, args=(self.n_runs, case_name, self.work_directory, self.inputs, self.outputs, worker_id))
+            for worker_id in range(0, self.n_workers)
+        ]
         pool.close()
         pool.join()
         logger.debug("workers have finished, generating output")
@@ -231,21 +232,20 @@ class WandaMonteCarlo:
     def plot_results(self, filename_prefix, width=300, height=300):
         for output in self.outputs:
             data = output.get_results()
-            f, axarr = plt.subplots(3, sharex='none')
+            f, axarr = plt.subplots(3, sharex="none")
             axarr[0].hist(output.get_results(), 15)
             axarr[0].set_xlabel(output.prop_name + "_" + output.extreme)
-            axarr[0].set_ylabel('Number of occurences')
+            axarr[0].set_ylabel("Number of occurences")
             axarr[1].plot([np.mean(data[0:x]) for x in range(1, len(data))])
-            axarr[1].set_xlabel('Number of runs')
-            axarr[1].set_ylabel('Average of results')
+            axarr[1].set_xlabel("Number of runs")
+            axarr[1].set_ylabel("Average of results")
             axarr[2].plot([np.std(data[0:x]) for x in range(1, len(data))])
-            axarr[2].set_xlabel('Number of runs')
-            axarr[2].set_ylabel('Standard deviation of results')
+            axarr[2].set_xlabel("Number of runs")
+            axarr[2].set_ylabel("Standard deviation of results")
             dpi = f.get_dpi()
             f.set_size_inches(width / dpi, height / dpi)
             plt.tight_layout()
-            plt.savefig(filename_prefix + "_" + output.prop_name + "_" + output.extreme,
-                        bbox_inches='tight', pad_inches=0.1)
+            plt.savefig(filename_prefix + "_" + output.prop_name + "_" + output.extreme, bbox_inches="tight", pad_inches=0.1)
 
     def cleanup(self):
         for i in range(0, self.n_workers):
