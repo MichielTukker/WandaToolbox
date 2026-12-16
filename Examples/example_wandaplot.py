@@ -3,7 +3,8 @@ from matplotlib.backends.backend_pdf import PdfPages
 import pandas as pd
 import pywanda as pw
 import sys
-sys.path.append('../')
+
+sys.path.append("../")
 from wandatoolbox.wanda_plot import PlotSyschar, PlotText, PlotTable, PlotImage, plot
 
 description_text = """
@@ -21,59 +22,75 @@ the other suppliers are delivering flow rates at Current minimum, Current Maximu
 Future Minimum or Future Maximum, the required pump head is obtained.
 """
 
-if __name__ == '__main__':
-    df = pd.read_excel(r'example_data\syschar_test.xlsx', header=0, index_col=0)
-    df['Wanda_name'] = 'BOUNDQ ' + df['name']
+if __name__ == "__main__":
+    df = pd.read_excel(r"example_data\syschar_test.xlsx", header=0, index_col=0)
+    df["Wanda_name"] = "BOUNDQ " + df["name"]
     print(df)
 
-    Industry_names = df['name'].tolist()
-    model = pw.WandaModel(r'example_data\syschar_test.wdi', r'c:\Program Files (x86)\Deltares\Wanda 4.6\Bin\\')
+    Industry_names = df["name"].tolist()
+    model = pw.WandaModel(r"example_data\syschar_test.wdi", r"c:\Program Files (x86)\Deltares\Wanda 4.6\Bin\\")
     model.reload_output()
     scenario_names = ["Current min", "Current max", "Future min", "Future max"]
-    img = plt.imread(r'example_data\Wanda_init.png')
+    img = plt.imread(r"example_data\Wanda_init.png")
 
     try:
-        with PdfPages(f'Document.pdf') as pdf:
+        with PdfPages(f"Document.pdf") as pdf:
             counter = 1
 
             subplots_table = [
-                PlotTable(df, ['description', "Current min", "Current max", "Future min", "Future max"]),
-                PlotImage(img)
+                PlotTable(df, ["description", "Current min", "Current max", "Future min", "Future max"]),
+                PlotImage(img),
             ]
-            plot(model, subplots_table,
-                 'Discharge head for Suppliers',
-                 f'All flow scenarios',
-                 'flow rates',
-                 '1120XXXX',
-                 'Appendix A',
-                 f'Fig A.{counter}',
-                 company_image=None,
-                 fontsize=10)
+            plot(
+                model,
+                subplots_table,
+                "Discharge head for Suppliers",
+                f"All flow scenarios",
+                "flow rates",
+                "1120XXXX",
+                "Appendix A",
+                f"Fig A.{counter}",
+                company_image=None,
+                fontsize=10,
+            )
             pdf.savefig()
             plt.close()
 
             for name in Industry_names:
                 counter = counter + 1
                 i = Industry_names.index(name)
-                industry_description = df.iloc[i]['description']
-                max_flowrate = df.iloc[i]['syschar_flow']
-                component_name = df.iloc[i]['Wanda_name']
+                industry_description = df.iloc[i]["description"]
+                max_flowrate = df.iloc[i]["syschar_flow"]
+                component_name = df.iloc[i]["Wanda_name"]
 
                 subplots = [
-                    PlotSyschar(component_name, max_flowrate, industry_description, df, 'Wanda_name',
-                                scenario_names, 3, industry_description, 'Discharge (m3/day)', 'Head (m)'),
-                    PlotText(description_text)
+                    PlotSyschar(
+                        component_name,
+                        max_flowrate,
+                        industry_description,
+                        df,
+                        "Wanda_name",
+                        scenario_names,
+                        3,
+                        industry_description,
+                        "Discharge (m3/day)",
+                        "Head (m)",
+                    ),
+                    PlotText(description_text),
                 ]
-                plot(model, subplots,
-                     'Discharge head for suppliers',
-                     f'All flow scenarios',
-                     industry_description,
-                     '1120XXXX',
-                     'Appendix A',
-                     f'Fig A.{counter}',
-                     company_image=None,
-                     # company_image=plt.imread('WandaToolbox\data\DELTARES_ENABLING_CMYK.png'),
-                     fontsize=10)
+                plot(
+                    model,
+                    subplots,
+                    "Discharge head for suppliers",
+                    f"All flow scenarios",
+                    industry_description,
+                    "1120XXXX",
+                    "Appendix A",
+                    f"Fig A.{counter}",
+                    company_image=None,
+                    # company_image=plt.imread('WandaToolbox\data\DELTARES_ENABLING_CMYK.png'),
+                    fontsize=10,
+                )
                 pdf.savefig()
                 plt.close()
     except Exception as e:

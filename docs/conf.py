@@ -19,11 +19,11 @@
 
 from importlib.metadata import version as _get_version
 
-project = 'WandaToolbox'
-copyright = '2020, Michiel Tukker, Sam van der Zwan'
-author = 'Michiel Tukker, Sam van der Zwan'
+project = "WandaToolbox"
+copyright = "2020, Michiel Tukker, Sam van der Zwan"
+author = "Michiel Tukker, Sam van der Zwan"
 
-release = _get_version('wandatoolbox')
+release = _get_version("wandatoolbox")
 
 
 # -- General configuration ---------------------------------------------------
@@ -32,15 +32,15 @@ release = _get_version('wandatoolbox')
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
-    'sphinx.ext.autodoc',
-    'sphinx.ext.napoleon',
-    'myst_parser',
-    'sphinx_rtd_theme',
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "myst_parser",
+    "sphinx_rtd_theme",
 ]
 
 source_suffix = {
-    '.rst': 'restructuredtext',
-    '.md': 'markdown',
+    ".rst": "restructuredtext",
+    ".md": "markdown",
 }
 
 napoleon_google_docstring = False
@@ -48,12 +48,12 @@ napoleon_use_param = False
 napoleon_use_ivar = True
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -61,4 +61,4 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = 'sphinx_rtd_theme'
+html_theme = "sphinx_rtd_theme"
