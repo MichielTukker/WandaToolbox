@@ -1,6 +1,7 @@
 # WandaToolbox documentation
 
 ```{include} ../README.md
+:start-after: <!-- end badges -->
 ```
 
 ## Contents

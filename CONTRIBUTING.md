@@ -36,6 +36,13 @@ uv sync --group docs
 uv run sphinx-build -b html docs docs/_build/html
 ```
 
+For a docs-only environment (including on Linux, where PyWanda is unavailable):
+```
+uv sync --locked --only-group docs
+uv pip install --python .venv --no-deps .
+uv run --locked --no-sync sphinx-build -W -b html docs docs/_build/html
+```
+
 Build the package distributions with:
 ```
 uv build

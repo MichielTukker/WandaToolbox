@@ -35,9 +35,26 @@ jobs:
         run: uv run --locked sphinx-build -b html docs docs/_build/html
 
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v6
+      - name: Install documentation dependencies only
+        run: |
+          uv sync --locked --only-group docs
+          uv pip install --python .venv/bin/python --no-deps .
+      - name: Build documentation
+        run: |
+          uv run --locked --no-sync sphinx-build -W -b html docs docs/_build/html
+          uv run --locked --no-sync sphinx-build -W -b latex docs docs/_build/latex
+
   deploy:
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, docs]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python

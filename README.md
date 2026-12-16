@@ -2,6 +2,7 @@
 [![Documentation Status](https://readthedocs.org/projects/wandatoolbox/badge/?version=latest)](https://wandatoolbox.readthedocs.io/en/latest/)
 [![Pypi](https://img.shields.io/pypi/v/wandatoolbox)](https://pypi.org/project/wandatoolbox/)
 [![Github release](https://img.shields.io/github/v/release/michieltukker/wandatoolbox)](https://github.com/MichielTukker/WandaToolbox/releases)
+<!-- end badges -->
 
 # Wanda Toolbox
 Toolbox (python scripts) for Wanda modellers. This toolbox includes several tools and utilities that can help with Wanda modelling, 
