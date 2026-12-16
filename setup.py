@@ -40,7 +40,7 @@ setup(
 
     extras_require={
         "dev": [
-            "pytest==6.2.5",
+            "pytest==9.0.3",
             "bump2version==1.0.1",
         ]
     },
