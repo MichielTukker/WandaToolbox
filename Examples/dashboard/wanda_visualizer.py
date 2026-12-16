@@ -1,15 +1,12 @@
-import dash
-import dash_html_components as html
-import dash_core_components as dcc
+from dash import Dash, Input, Output, State, dcc, html
 import plotly.graph_objects as go
 import pandas as pd
-from dash.dependencies import Input, Output, State
 import plotly.express as px
 import pywanda
 from dash.exceptions import PreventUpdate
 
 
-app = dash.Dash(__name__)
+app = Dash(__name__)
 app.config.suppress_callback_exceptions = True
 #wanda_model = r'D:\wandatst\test_case1.wdi'
 wanda_bin = r'd:\repos\wandaboom\Wanda4\Trunk\Bin64\Release\\'

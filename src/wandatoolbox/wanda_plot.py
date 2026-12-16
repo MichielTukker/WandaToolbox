@@ -299,7 +299,7 @@ class PlotText(PlotObject):
         ax.set_axis_off()
         if (ax.get_legend()):
             ax.get_legend().remove()
-        ax.text(-0.1, 1.0, self.text, transform=ax.transAxes, size=8, fontsize=8,
+        ax.text(-0.1, 1.0, self.text, transform=ax.transAxes, fontsize=8,
                 verticalalignment='top', bbox=props)
         self._plot_finish(ax)
 
@@ -331,7 +331,7 @@ class PlotTable(PlotObject):
         for x in header:
             colors.append('grey')
         tab = ax.table(cellText=table, colLabels=header, colColours=colors, cellLoc='center', loc='center')
-        tab.auto_set_column_width(True)
+        tab.auto_set_column_width(range(len(header)))
         tab.auto_set_font_size(True)
         self._plot_finish(ax)
 

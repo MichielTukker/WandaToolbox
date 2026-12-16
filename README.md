@@ -18,10 +18,16 @@ Run the following to install this package:
 pip install WandaToolbox
 ```
 
+For the optional dashboard example, install its dependencies too:
+
+```
+pip install "WandaToolbox[dashboard]"
+```
+
 Also see: https://pypi.org/project/wandatoolbox/
 
 ## Usage
-Tutorial and reference documentation is provided at [wandatoolbox.readthedocs.io](https://wandatoolbox.readthedocs.io). A PDF version of the manual is available [here](https://wandatoolbox.readthedocs.io/_/downloads/en/latest/pdf/). And the source code is always available at [https://github.com/MichielTukker/WandaToolbox](github.com/MichielTukker/WandaToolbox).
+Tutorial and reference documentation is provided at [wandatoolbox.readthedocs.io](https://wandatoolbox.readthedocs.io). A PDF version of the manual is available [here](https://wandatoolbox.readthedocs.io/_/downloads/en/latest/pdf/). And the source code is always available at [https://github.com/MichielTukker/WandaToolbox](https://github.com/MichielTukker/WandaToolbox).
 
 ## Support
 No official support! For questions/improvements/comments, contact Deltares or Wanda support desk?
