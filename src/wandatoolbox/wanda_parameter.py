@@ -451,7 +451,7 @@ class WandaParameterScript:
             )
             # looping over all parameters and adding them to the scenario
             for j in range(column_start, len(input_data.axes[1])):
-                self.scenarios[-1].add_parameter(input_data.axes[1][j], input_data.iloc[0][j], input_data.iloc[i][j])
+                self.scenarios[-1].add_parameter(input_data.axes[1][j], input_data.iloc[0, j], input_data.iloc[i, j])
             for j in range(0, len(output.values)):
                 if not self.output_filled:
                     self.output_component.append(output.values[j][0])
